@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Release candidate regression" tests="6" failures="2" errors="0" skipped="0" time="5.100">
+  <testsuite name="checkout" tests="4" failures="1" errors="0" skipped="0" time="3.400">
+    <testcase classname="checkout.CartTests" name="add item updates cart badge" time="0.930"/>
+    <testcase classname="checkout.CheckoutTests" name="checkout completes with valid payment" time="1.640">
+      <properties>
+        <property name="severity" value="blocker"/>
+      </properties>
+      <failure message="Payment confirmation page never loaded">TimeoutError: waiting for confirmation</failure>
+    </testcase>
+    <testcase classname="checkout.CheckoutTests" name="required fields are validated" time="0.790"/>
+    <testcase classname="checkout.PromoTests" name="valid promo code applies discount" time="0.901"/>
+  </testsuite>
+  <testsuite name="api" tests="2" failures="1" errors="0" skipped="0" time="1.700">
+    <testcase classname="api.PostsContract" name="posts list matches contract" time="0.402"/>
+    <testcase classname="api.Search" name="search ranking is stable" time="0.396">
+      <failure message="Expected 10 results but got 9">AssertionError</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

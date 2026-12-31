@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Release candidate regression" tests="22" failures="1" errors="0" skipped="1" time="18.420">
+  <testsuite name="auth" tests="6" failures="0" errors="0" skipped="0" time="4.210">
+    <testcase classname="auth.LoginTests" name="valid login redirects to dashboard" time="0.812"/>
+    <testcase classname="auth.LoginTests" name="invalid password shows error" time="0.640"/>
+    <testcase classname="auth.LoginTests" name="locked account is blocked" time="0.701"/>
+    <testcase classname="auth.LogoutTests" name="logout clears session" time="0.588"/>
+    <testcase classname="auth.PasswordResetTests" name="reset email is sent" time="0.744"/>
+    <testcase classname="auth.PasswordResetTests" name="expired reset link is rejected" time="0.725"/>
+  </testsuite>
+  <testsuite name="checkout" tests="8" failures="0" errors="0" skipped="1" time="7.905">
+    <testcase classname="checkout.CartTests" name="add item updates cart badge" time="0.930"/>
+    <testcase classname="checkout.CartTests" name="remove item updates totals" time="0.884"/>
+    <testcase classname="checkout.CartTests" name="cart persists after refresh" time="1.102"/>
+    <testcase classname="checkout.CheckoutTests" name="[blocker] checkout completes with valid payment" time="1.640"/>
+    <testcase classname="checkout.CheckoutTests" name="required fields are validated" time="0.790"/>
+    <testcase classname="checkout.CheckoutTests" name="order total includes tax" time="0.812"/>
+    <testcase classname="checkout.PromoTests" name="valid promo code applies discount" time="0.901"/>
+    <testcase classname="checkout.PromoTests" name="gift card flow" time="0.000">
+      <skipped message="Gift cards disabled in this environment"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="api" tests="8" failures="1" errors="0" skipped="0" time="6.305">
+    <testcase classname="api.PostsContract" name="posts list matches contract" time="0.402"/>
+    <testcase classname="api.PostsContract" name="single post matches contract" time="0.311"/>
+    <testcase classname="api.Pagination" name="pagination returns requested page size" time="0.355"/>
+    <testcase classname="api.Pagination" name="pages do not overlap" time="0.372"/>
+    <testcase classname="api.Negative" name="unknown id returns 404" time="0.298"/>
+    <testcase classname="api.Users" name="user profile contains address" time="0.330"/>
+    <testcase classname="api.Users" name="user email format is valid" time="0.341"/>
+    <testcase classname="api.Search" name="search ranking is stable" time="0.396">
+      <failure message="Expected 10 results but got 9">AssertionError: expected 10 results, got 9</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
