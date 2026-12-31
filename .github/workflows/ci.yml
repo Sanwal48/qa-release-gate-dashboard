@@ -1,0 +1,47 @@
+name: QA Release Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pytest
+        run: pip install pytest
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Evaluate passing sample report
+        run: python release_gate.py sample-junit.xml --html reports/release-gate.html
+
+      - name: Confirm blocked sample is rejected
+        run: |
+          if python release_gate.py sample-junit-blocked.xml --html reports/release-gate-blocked.html; then
+            echo "Expected the blocked sample to fail the gate"
+            exit 1
+          fi
+          echo "Blocked sample correctly failed the gate"
+
+      - name: Upload dashboards
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-gate-dashboards
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 7
